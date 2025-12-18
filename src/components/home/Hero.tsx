@@ -5,7 +5,8 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react'
 import Image from 'next/image'
-import profileImage from '@/public/images/profile-5.jpg'
+import profileImage from '@/assets/images/profile-5.jpg'
+// import profileImage from '@/public/images/profile-5.jpg'
 
 export default function Hero() {
   return (
