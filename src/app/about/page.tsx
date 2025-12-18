@@ -50,7 +50,8 @@ import { portfolioApi, contactApi } from '@/lib/api';
 import type { PortfolioProject } from '@/lib/types';
 import Image from 'next/image';
 import Link from 'next/link';
-import profileImage from '@/public/images/profile-5.jpg'
+// import profileImage from '@/public/images/profile-5.jpg'
+import profileImage from '@/assets/images/profile-5.jpg'
 
 export default function AboutPage() {
   const [stats, setStats] = useState({
