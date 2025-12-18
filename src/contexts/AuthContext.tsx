@@ -84,38 +84,80 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [pathname, isInitialized, router]);
 
-  const login = async (data: LoginData, redirectTo?: string): Promise<ApiResponse<AuthResponse>> => {
-    setIsLoading(true);
+
+
+  // In contexts/AuthContext.tsx - Update the login function
+const login = async (data: LoginData, redirectTo?: string): Promise<ApiResponse<AuthResponse>> => {
+  setIsLoading(true);
+  
+  try {
+    const response = await userApi.login(data);
     
-    try {
-      const response = await userApi.login(data);
+    if (response.data) {
+      storeAuthData(response.data);
+      setUser(response.data.user);
+      toast.success('Login successful!');
       
-      if (response.data) {
-        storeAuthData(response.data);
-        setUser(response.data.user);
-        toast.success('Login successful!');
-        
-        setTimeout(() => {
-          // const targetPath = redirectTo || (canAccessAdmin() ? '/dashboard' : '/');
-          const targetPath = redirectTo || (canAccessAdmin() ? '/' : '/');
-          router.push(targetPath);
-        }, 1000);
-      } else if (response.error) {
-        toast.error(response.error || 'Login failed');
+      // After storing auth data, check if we need to redirect to admin
+      if (redirectTo?.includes('/admin')) {
+        // Force page reload to ensure middleware sees cookies
+        window.location.href = redirectTo;
+      } else {
+        // Normal navigation for non-admin pages
+        const targetPath = redirectTo || (canAccessAdmin() ? '/' : '/');
+        router.push(targetPath);
       }
-      
-      return response;
-    } catch (error) {
-      console.error('Login error:', error);
-      toast.error('An error occurred during login');
-      return {
-        error: 'An error occurred during login',
-        status: 500,
-      };
-    } finally {
-      setIsLoading(false);
+    } else if (response.error) {
+      toast.error(response.error || 'Login failed');
     }
-  };
+    
+    return response;
+  } catch (error) {
+    console.error('Login error:', error);
+    toast.error('An error occurred during login');
+    return {
+      error: 'An error occurred during login',
+      status: 500,
+    };
+  } finally {
+    setIsLoading(false);
+  }
+};
+
+
+  // const login = async (data: LoginData, redirectTo?: string): Promise<ApiResponse<AuthResponse>> => {
+  //   setIsLoading(true);
+    
+  //   try {
+  //     const response = await userApi.login(data);
+      
+  //     if (response.data) {
+  //       storeAuthData(response.data);
+  //       setUser(response.data.user);
+  //       toast.success('Login successful!');
+        
+  //       setTimeout(() => {
+  //         // const targetPath = redirectTo || (canAccessAdmin() ? '/dashboard' : '/');
+  //         const targetPath = redirectTo || (canAccessAdmin() ? '/' : '/');
+  //         router.push(targetPath);
+  //       }, 1000);
+  //     } else if (response.error) {
+  //       toast.error(response.error || 'Login failed');
+  //     }
+      
+  //     return response;
+  //   } catch (error) {
+  //     console.error('Login error:', error);
+  //     toast.error('An error occurred during login');
+  //     return {
+  //       error: 'An error occurred during login',
+  //       status: 500,
+  //     };
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
+
 
   const register = async (data: RegisterData): Promise<ApiResponse> => {
     setIsLoading(true);

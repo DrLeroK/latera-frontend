@@ -7,6 +7,7 @@ import { AuthProvider } from '@/contexts/AuthContext';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import LayoutWrapper from '@/components/layout/LayoutWrapper';
+import ClientLayoutWrapper from '@/components/ClientLayoutWrapper';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -98,9 +99,11 @@ export default function RootLayout({
       </head>
       <body className={`${inter.className} antialiased bg-white text-black`}>
         <AuthProvider>
-          <LayoutWrapper>
-            {children}
-          </LayoutWrapper>
+          <ClientLayoutWrapper>
+            <LayoutWrapper>
+              {children}
+            </LayoutWrapper>
+           </ClientLayoutWrapper>
           <Toaster 
             position="top-right"
             toastOptions={{

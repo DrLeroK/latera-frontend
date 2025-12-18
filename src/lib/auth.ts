@@ -8,13 +8,35 @@ const REFRESH_TOKEN_KEY = 'refresh_token';
 const USER_DATA_KEY = 'user_data';
 
 // Store tokens and user data
+
+// export function storeAuthData(authData: AuthResponse): void {
+//   if (typeof window === 'undefined') return;
+
+//   localStorage.setItem(ACCESS_TOKEN_KEY, authData.access);
+//   localStorage.setItem(REFRESH_TOKEN_KEY, authData.refresh);
+//   localStorage.setItem(USER_DATA_KEY, JSON.stringify(authData.user));
+// }
+
+
+
+// Store tokens in both localStorage AND cookies
 export function storeAuthData(authData: AuthResponse): void {
   if (typeof window === 'undefined') return;
 
+  // 1. Store in localStorage (for client-side)
   localStorage.setItem(ACCESS_TOKEN_KEY, authData.access);
   localStorage.setItem(REFRESH_TOKEN_KEY, authData.refresh);
   localStorage.setItem(USER_DATA_KEY, JSON.stringify(authData.user));
+  
+  // 2. ALSO store in cookies (for middleware)
+  const oneDay = 24 * 60 * 60; // seconds in a day
+  const sevenDays = 7 * 24 * 60 * 60; // seconds in a week
+  
+  document.cookie = `access_token=${authData.access}; path=/; max-age=${oneDay}; SameSite=Lax`;
+  document.cookie = `refresh_token=${authData.refresh}; path=/; max-age=${sevenDays}; SameSite=Lax`;
+  document.cookie = `user_data=${JSON.stringify(authData.user)}; path=/; max-age=${oneDay}; SameSite=Lax`;
 }
+
 
 // Get access token
 export function getAccessToken(): string | null {
@@ -69,14 +91,32 @@ export function canAccessAdmin(): boolean {
   return hasRole('admin') || hasRole('owner');
 }
 
-// Clear auth data (logout)
+
+// Clear from both localStorage AND cookies
 export function clearAuthData(): void {
   if (typeof window === 'undefined') return;
 
+  // Clear localStorage
   localStorage.removeItem(ACCESS_TOKEN_KEY);
   localStorage.removeItem(REFRESH_TOKEN_KEY);
   localStorage.removeItem(USER_DATA_KEY);
+  
+  // Clear cookies too
+  const pastDate = 'Thu, 01 Jan 1970 00:00:00 GMT';
+  document.cookie = `access_token=; path=/; expires=${pastDate}`;
+  document.cookie = `refresh_token=; path=/; expires=${pastDate}`;
+  document.cookie = `user_data=; path=/; expires=${pastDate}`;
 }
+
+
+// Clear auth data (logout)
+// export function clearAuthData(): void {
+//   if (typeof window === 'undefined') return;
+
+//   localStorage.removeItem(ACCESS_TOKEN_KEY);
+//   localStorage.removeItem(REFRESH_TOKEN_KEY);
+//   localStorage.removeItem(USER_DATA_KEY);
+// }
 
 // Update user data
 export function updateUserData(user: Partial<User>): void {
@@ -153,4 +193,33 @@ export function getAuthStatus() {
     isAdmin: canAccessAdmin(),
     needsVerification: !isEmailVerified(),
   };
+}
+
+
+
+
+
+
+
+
+// NEW: Sync existing localStorage tokens to cookies
+export function syncAuthToCookies(): void {
+  if (typeof window === 'undefined') return;
+  
+  const accessToken = localStorage.getItem(ACCESS_TOKEN_KEY);
+  const refreshToken = localStorage.getItem(REFRESH_TOKEN_KEY);
+  const userData = localStorage.getItem(USER_DATA_KEY);
+  
+  if (accessToken) {
+    const oneDay = 24 * 60 * 60;
+    document.cookie = `access_token=${accessToken}; path=/; max-age=${oneDay}; SameSite=Lax`;
+  }
+  if (refreshToken) {
+    const sevenDays = 7 * 24 * 60 * 60;
+    document.cookie = `refresh_token=${refreshToken}; path=/; max-age=${sevenDays}; SameSite=Lax`;
+  }
+  if (userData) {
+    const oneDay = 24 * 60 * 60;
+    document.cookie = `user_data=${userData}; path=/; max-age=${oneDay}; SameSite=Lax`;
+  }
 }
