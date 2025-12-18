@@ -50,6 +50,7 @@ import { portfolioApi, contactApi } from '@/lib/api';
 import type { PortfolioProject } from '@/lib/types';
 import Image from 'next/image';
 import Link from 'next/link';
+import profileImage from '@/public/images/profile-5.jpg'
 
 export default function AboutPage() {
   const [stats, setStats] = useState({
@@ -364,7 +365,8 @@ export default function AboutPage() {
                 <div className="relative rounded-2xl overflow-hidden border-4 border-gray-900 shadow-2xl aspect-square">
                   <div className="relative w-full h-full">
                     <Image
-                      src="/images/profile-5.jpg"
+                      // src="/images/profile-5.jpg"
+                      src={profileImage}
                       alt="Latera Dereje Hirpa - Full-Stack Developer"
                       fill
                       className="object-cover"

@@ -5,6 +5,7 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { ArrowRight, ChevronDown, Sparkles } from 'lucide-react'
 import Image from 'next/image'
+import profileImage from '@/public/images/profile-5.jpg'
 
 export default function Hero() {
   return (
@@ -50,7 +51,8 @@ export default function Hero() {
                 {/* Your Photo */}
                 <div className="relative w-full h-full">
                   <Image
-                    src="/images/profile-5.jpg" // Your profile photo path
+                    // src="/images/profile-5.jpg"
+                    src={profileImage}
                     alt="Latera Dereje Hirpa - Full-Stack Developer"
                     fill
                     className="object-cover"

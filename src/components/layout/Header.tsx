@@ -36,6 +36,11 @@ const navItems = [
     icon: <Briefcase className="h-4 w-4" /> 
   },
   { 
+    name: 'About', 
+    href: '/about', 
+    icon: <User className="h-4 w-4" /> 
+  },
+  { 
     name: 'Services', 
     href: '/services', 
     icon: <Wrench className="h-4 w-4" /> 
@@ -44,11 +49,6 @@ const navItems = [
     name: 'Blog', 
     href: '/blog', 
     icon: <BookOpen className="h-4 w-4" /> 
-  },
-  { 
-    name: 'About', 
-    href: '/about', 
-    icon: <User className="h-4 w-4" /> 
   },
   { 
     name: 'Contact', 
