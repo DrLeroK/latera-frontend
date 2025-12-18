@@ -111,7 +111,7 @@ export default function BlogEditPage() {
         router.push('/admin/blog');
       }
     } catch (error) {
-      console.error('Error fetching blog post:', error);
+      // console.error('Error fetching blog post:', error);
       toast.error('Failed to load blog post');
       router.push('/admin/blog');
     } finally {
@@ -212,7 +212,7 @@ export default function BlogEditPage() {
         toast.error(response.error);
       }
     } catch (error) {
-      console.error('Error updating blog post:', error);
+      // console.error('Error updating blog post:', error);
       toast.error('Failed to update blog post');
     } finally {
       setSaving(false);

@@ -152,7 +152,7 @@ export default function ActivityLogsPage() {
         toast.error(response.error);
       }
     } catch (error) {
-      console.error('Error fetching activity logs:', error);
+      // console.error('Error fetching activity logs:', error);
       toast.error('Failed to load activity logs');
     } finally {
       setLoading(false);
@@ -316,7 +316,7 @@ export default function ActivityLogsPage() {
         toast.success(`Exported ${data.length} logs successfully`);
       }
     } catch (error) {
-      console.error('Export error:', error);
+      // console.error('Export error:', error);
       toast.error('Failed to export logs');
     } finally {
       setExportLoading(false);
@@ -332,7 +332,7 @@ export default function ActivityLogsPage() {
       toast.success('Log deletion feature coming soon');
       fetchActivityLogs();
     } catch (error) {
-      console.error('Error deleting log:', error);
+      // console.error('Error deleting log:', error);
       toast.error('Failed to delete log');
     }
   };

@@ -148,7 +148,8 @@ export default function Header() {
               <div className="relative">
                 <div className="absolute inset-0 bg-gradient-to-br from-gray-900 to-black rounded-xl blur-md opacity-30 group-hover:opacity-50 transition-opacity"></div>
                 <div className="relative w-10 h-10 bg-gradient-to-br from-gray-900 to-black rounded-xl flex items-center justify-center shadow-lg">
-                  <Code className="h-5 w-5 text-white" />
+                  {/* <Code className="h-5 w-5 text-white" /> */}
+                  <span>L</span>
                 </div>
               </div>
               <div className="flex flex-col">
@@ -341,7 +342,8 @@ export default function Header() {
                   <div className="sticky top-0 z-10 bg-white border-b border-gray-200 px-4 py-4 flex items-center justify-between">
                     <div className="flex items-center space-x-3">
                       <div className="w-10 h-10 bg-gradient-to-br from-gray-900 to-black rounded-xl flex items-center justify-center shadow-md">
-                        <Code className="h-5 w-5 text-white" />
+                        {/* <Code className="h-5 w-5 text-white" /> */}
+                        <span>L</span>
                       </div>
                       <div>
                         <p className="font-bold text-gray-900">Menu</p>

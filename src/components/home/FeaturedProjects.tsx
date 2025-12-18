@@ -22,13 +22,13 @@ export default function FeaturedProjects() {
       setLoading(true);
       setError(null);
       
-      console.log('Fetching projects from:', process.env.NEXT_PUBLIC_API_URL);
+      // console.log('Fetching projects from:', process.env.NEXT_PUBLIC_API_URL);
       
       // Try to fetch projects
       const response = await portfolioApi.getPublicProjects();
       
       if (response.data) {
-        console.log('API Response received:', response);
+        // console.log('API Response received:', response);
         
         // Handle different response formats
         let data: PortfolioProject[] = [];
@@ -42,21 +42,21 @@ export default function FeaturedProjects() {
           data = Object.values(response.data).find(val => Array.isArray(val)) || [];
         }
         
-        console.log('Processed data:', data);
-        console.log('Number of projects:', data.length);
+        // console.log('Processed data:', data);
+        // console.log('Number of projects:', data.length);
         
-        if (data.length > 0) {
-          console.log('First project properties:', {
-            title: data[0].title,
-            is_featured: data[0].is_featured,
-            is_active: data[0].is_active,
-            is_deleted: data[0].is_deleted,
-            categories: data[0].categories,
-            technologies: data[0].technologies,
-            images: data[0].images,
-            image_urls: data[0].images?.map(img => getImageUrl(img.image))
-          });
-        }
+        // if (data.length > 0) {
+        //   console.log('First project properties:', {
+        //     title: data[0].title,
+        //     is_featured: data[0].is_featured,
+        //     is_active: data[0].is_active,
+        //     is_deleted: data[0].is_deleted,
+        //     categories: data[0].categories,
+        //     technologies: data[0].technologies,
+        //     images: data[0].images,
+        //     image_urls: data[0].images?.map(img => getImageUrl(img.image))
+        //   });
+        // }
         
         // Filter for featured projects
         const featuredProjects = data
@@ -66,19 +66,19 @@ export default function FeaturedProjects() {
             const isActive = project.is_active !== false; // default to true if undefined
             const notDeleted = project.is_deleted !== true; // default to false if undefined
             
-            console.log(`Project "${project.title}":`, {
-              is_featured: project.is_featured,
-              is_active: project.is_active,
-              is_deleted: project.is_deleted,
-              passes: isFeatured && isActive && notDeleted
-            });
+            // console.log(`Project "${project.title}":`, {
+            //   is_featured: project.is_featured,
+            //   is_active: project.is_active,
+            //   is_deleted: project.is_deleted,
+            //   passes: isFeatured && isActive && notDeleted
+            // });
             
             return isFeatured && isActive && notDeleted;
           })
           .sort((a, b) => (b.display_priority || 0) - (a.display_priority || 0))
           .slice(0, 3);
         
-        console.log('Featured projects found:', featuredProjects.length);
+        // console.log('Featured projects found:', featuredProjects.length);
         setProjects(featuredProjects);
         
       } else if (response.error) {

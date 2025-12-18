@@ -1,4 +1,4 @@
-// src/app/(auth)/laout.tsx
+// src/app/(auth)/layut.tsx
 
 import React from 'react';
 import Link from 'next/link';
@@ -23,7 +23,8 @@ export default function AuthLayout({
           <div className="flex items-center justify-between">
             <Link href="/" className="flex items-center gap-3 group">
               <div className="w-10 h-10 bg-gradient-to-br from-gray-900 to-black rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-shadow">
-                <Code2 className="h-5 w-5 text-white" />
+                {/* <Code2 className="h-5 w-5 text-white" /> */}
+                <span>L</span>
               </div>
               <div className="text-left">
                 <span className="text-xl font-black tracking-tight group-hover:text-gray-600 transition-colors">

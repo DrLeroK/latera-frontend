@@ -132,7 +132,8 @@ export default function Footer() {
                 <div className="relative">
                   <div className="absolute inset-0 bg-gradient-to-br from-amber-500/20 to-amber-600/10 rounded-xl blur-lg group-hover:blur-xl transition-all duration-500"></div>
                   <div className="relative w-14 h-14 bg-gradient-to-br from-gray-900 to-black rounded-xl flex items-center justify-center border border-gray-800 shadow-2xl group-hover:shadow-amber-500/10 group-hover:border-amber-500/20 transition-all duration-300">
-                    <Code className="h-7 w-7 text-white group-hover:text-amber-400 transition-colors" />
+                    {/* <Code className="h-7 w-7 text-white group-hover:text-amber-400 transition-colors" /> */}
+                    <span className="h-6 w-2 text-white group-hover:text-amber-400 transition-colors">L</span>
                   </div>
                 </div>
                 <div className="flex flex-col">
