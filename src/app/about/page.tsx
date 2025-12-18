@@ -445,7 +445,8 @@ export default function AboutPage() {
                 <div className="relative rounded-2xl overflow-hidden border-4 border-gray-900 shadow-2xl aspect-square">
                   <div className="relative w-full h-full">
                     <Image
-                      src="/images/profile-5.jpg"
+                      src={profileImage}
+                      // src="/images/profile-5.jpg"
                       alt="Latera Dereje Hirpa - Full-Stack Developer"
                       fill
                       className="object-cover"
