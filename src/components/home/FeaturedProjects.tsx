@@ -82,15 +82,15 @@ export default function FeaturedProjects() {
         setProjects(featuredProjects);
         
       } else if (response.error) {
-        console.error('API Error response:', response);
+        // console.error('API Error response:', response);
         setError(response.error || 'Unknown API error');
       } else {
-        console.error('Unexpected response format:', response);
+        // console.error('Unexpected response format:', response);
         setError('Unexpected response format from server');
       }
       
     } catch (error: any) {
-      console.error('Fetch error details:', error);
+      // console.error('Fetch error details:', error);
       setError(error.message || 'Failed to connect to server');
     } finally {
       setLoading(false);
@@ -218,9 +218,9 @@ export default function FeaturedProjects() {
               const primaryImage = project.images?.find(img => img.is_primary) || project.images?.[0];
               const imageUrl = getImageUrl(primaryImage?.image);
               
-              console.log(`Project: ${project.title}`);
-              console.log('Primary image:', primaryImage);
-              console.log('Image URL:', imageUrl);
+              // console.log(`Project: ${project.title}`);
+              // console.log('Primary image:', primaryImage);
+              // console.log('Image URL:', imageUrl);
               
               return (
                 <motion.div
@@ -250,7 +250,7 @@ export default function FeaturedProjects() {
                             alt={project.title}
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                             onError={(e) => {
-                              console.error(`Failed to load image: ${imageUrl}`);
+                              // console.error(`Failed to load image: ${imageUrl}`);
                               const target = e.target as HTMLImageElement;
                               target.style.display = 'none';
                               const parent = target.parentElement;
