@@ -85,48 +85,6 @@ export function middleware(request: NextRequest) {
   });
 }
 
-// export function middleware(request: NextRequest) {
-//   const { pathname } = request.nextUrl;
-  
-//   // Add pathname to headers for server components
-//   const requestHeaders = new Headers(request.headers);
-//   requestHeaders.set('x-pathname', pathname);
-  
-//   // Check if path is public
-//   const isPublicPath = PUBLIC_PATHS.some(path => 
-//     pathname === path || pathname.startsWith(`${path}/`)
-//   );
-
-//   // Check if path requires admin
-//   const isAdminPath = ADMIN_PATHS.some(path => 
-//     pathname.startsWith(path)
-//   );
-
-//   // Public paths - allow access
-//   if (isPublicPath) {
-//     return NextResponse.next({
-//       request: {
-//         headers: requestHeaders,
-//       },
-//     });
-//   }
-
-//   // Get tokens from cookies
-//   const accessToken = request.cookies.get('access_token')?.value;
-
-//   // No token and not public path - redirect to login
-//   if (!accessToken) {
-//     const loginUrl = new URL('/login', request.url);
-//     loginUrl.searchParams.set('redirect', pathname);
-//     return NextResponse.redirect(loginUrl);
-//   }
-
-//   return NextResponse.next({
-//     request: {
-//       headers: requestHeaders,
-//     },
-//   });
-// }
 
 // Run on all routes except API, static files, and images
 export const config = {

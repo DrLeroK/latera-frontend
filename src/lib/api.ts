@@ -1,3 +1,4 @@
+// src/lib/api.ts
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from 'axios';
 import { ApiResponse } from './types';
 
